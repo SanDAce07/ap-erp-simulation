@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayou Supply · AP close</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f6;color:#142e38;margin:0;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1140px;margin:auto;padding:24px}
+header{background:#103744;color:white;border-top:5px solid #39c3a7}
+small{font-weight:700;letter-spacing:1.6px;color:#91e2d2}h1{font-size:30px;margin:6px 0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+article,aside,.scroll{background:white;border:1px solid #dce5e6;border-radius:12px;overflow:auto}
+article,aside{padding:16px}article b{display:block;font-size:26px}article span{color:#516971;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 12px}
+button,select{font:inherit;border:1px solid #c4d5da;color:#174051;padding:7px 12px;border-radius:7px;background:white;cursor:pointer}
+button[aria-pressed=true]{background:#135f61;color:white}select{margin-left:auto}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px}
+td,th{padding:10px 14px;border-bottom:1px solid #edf1f2}th{background:#e5edef}
+td:last-child,th:last-child{text-align:right}tr:hover{background:#f2faf9}
+em{font-style:normal;font-weight:600;color:#9a4816}aside{margin-top:14px;border-left:5px solid #23a38c}
+#summary{color:#38545e;margin:10px 0}strong{color:#00665d}
+</style>
+<header><div><small>BAYOU SUPPLY  /  ERP SIMULATION</small><h1>Accounts payable close</h1>June 30, 2026 · USD · Synthetic transactions</div></header>
+<main><section id="cards"></section>
+<nav aria-label="Records" id="tabs"></nav>
+<div id="summary" aria-live="polite"></div>
+<div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+<aside id="note"></aside></main>
+<script>
+const data=/*DATA*/null;
+const money=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const sum=rows=>rows.reduce((n,r)=>n+r.cents,0);
+const get=id=>document.getElementById(id);
+const openAP=sum(data.aging), accrued=sum(data.accruals);
+const gl=sum(data.journal.filter(j=>j.credit==='AP'))-sum(data.journal.filter(j=>j.debit==='AP'));
+const paid=sum(data.payments.filter(p=>p.result==='Released'));
+get('cards').innerHTML=[['Open AP',openAP,gl===openAP?'Agrees to ledger':'Check ledger'],['Past due',sum(data.aging.filter(a=>a.days_late>0)),'Included in open AP'],['Accrued receipts',accrued,'Outside AP aging'],['Payments released',paid,'April through June']].map(([t,n,h])=>'<article>'+t+'<b>'+money(n)+'</b><span>'+h+'</span></article>').join('');
+const views={
+ invoices:['Invoices','id name po delivered qty match_result authorization state cents','ID|Vendor|PO|Received|Billed|Match|Approval|State|Amount','Review means no invoice posting. Payment hold means a posted liability awaiting clearance. Ready means eligible for payment.'],
+ payments:['Payment log','request id requested releaser result cents','Request|Invoice|Date|Releaser|Decision|Amount','Requests can repeat. Only released payments reduce AP. Compare T06 with T07.'],
+ aging:['Aging','id vendor due days_late bucket state cents','Invoice|Vendor|Due|Days late|Bucket|State|Amount','Aging uses the due date. Even a blocked invoice belongs here if the goods and price matched.'],
+ accruals:['Accruals','po units unit_cents cents','PO|Received|PO unit price|Accrual','Received units × agreed price. Investigate outstanding receipts before reversing the accrual next period.'],
+ journal:['Journal','day source debit credit cents','Date|Source|Debit|Credit|Amount','Each row is one balanced entry. Source IDs start with I for invoices, T for payments and P for accruals.']
+};
+function show(key,filter='All states'){
+ const [label,fields,head,note]=views[key];
+ const rows=data[key].filter(r=>filter==='All states'||r.state===filter);
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===label));
+ get('states').hidden=key!=='invoices';get('states').value=filter;
+ get('summary').textContent=rows.length+' records · '+money(sum(rows))+(key==='payments'?' requested':key==='journal'?' total debits and equal credits':key==='invoices'?' submitted':' total');
+ document.querySelector('thead').innerHTML='<tr>'+head.split('|').map(h=>'<th>'+h+'</th>').join('')+'</tr>';
+ const body=document.querySelector('tbody');body.replaceChildren();
+ for(const r of rows){
+   const tr=body.insertRow();
+   for(const f of fields.split(' ')){
+     const cell=tr.insertCell();
+     const value=r[f];
+     if(['state','result'].includes(f))cell.appendChild(document.createElement(['Paid','Released','Ready'].includes(value)?'strong':'em')).textContent=value;
+     else cell.textContent=f.endsWith('cents')?money(value):value;
+   }
+ }
+ get('note').textContent=note;
+}
+for(const [k,v] of Object.entries(views)){
+ const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>show(k);get('tabs').append(b);
+}
+const select=document.createElement('select');select.id='states';select.setAttribute('aria-label','Invoice state');
+for(const s of ['All states','Review','Payment hold','Ready','Paid'])select.add(new Option(s,s));
+select.onchange=()=>show('invoices',select.value);get('tabs').append(select);show('invoices');
+</script></html>

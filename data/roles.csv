@@ -1,0 +1,5 @@
+person,limit_cents,can_release
+Ari,200000,0
+Bea,200000,0
+Chen,1000000,0
+Drew,0,1

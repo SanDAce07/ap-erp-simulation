@@ -1,0 +1,7 @@
+id,vendor,due,days_late,bucket,cents,state
+I02,V2,2026-07-03,0,Current,250000,Payment hold
+I05,V3,2026-07-11,0,Current,80000,Payment hold
+I06,V1,2026-07-12,0,Current,120000,Payment hold
+I07,V4,2026-05-11,50,31-60,100000,Ready
+I10,V1,2026-07-21,0,Current,12000,Payment hold
+I11,V4,2026-07-23,0,Current,105000,Ready

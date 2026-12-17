@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayou Supply · AP close</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f6;color:#142e38;margin:0;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1140px;margin:auto;padding:24px}
+header{background:#103744;color:white;border-top:5px solid #39c3a7}
+small{font-weight:700;letter-spacing:1.6px;color:#91e2d2}h1{font-size:30px;margin:6px 0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+article,aside,.scroll{background:white;border:1px solid #dce5e6;border-radius:12px;overflow:auto}
+article,aside{padding:16px}article b{display:block;font-size:26px}article span{color:#516971;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 12px}
+button,select{font:inherit;border:1px solid #c4d5da;color:#174051;padding:7px 12px;border-radius:7px;background:white;cursor:pointer}
+button[aria-pressed=true]{background:#135f61;color:white}select{margin-left:auto}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px}
+td,th{padding:10px 14px;border-bottom:1px solid #edf1f2}th{background:#e5edef}
+td:last-child,th:last-child{text-align:right}tr:hover{background:#f2faf9}
+em{font-style:normal;font-weight:600;color:#9a4816}aside{margin-top:14px;border-left:5px solid #23a38c}
+#summary{color:#38545e;margin:10px 0}strong{color:#00665d}
+</style>
+<header><div><small>BAYOU SUPPLY  /  ERP SIMULATION</small><h1>Accounts payable close</h1>June 30, 2026 · USD · Synthetic transactions</div></header>
+<main><section id="cards"></section>
+<nav aria-label="Records" id="tabs"></nav>
+<div id="summary" aria-live="polite"></div>
+<div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+<aside id="note"></aside></main>
+<script>
+const data={"invoices": [{"id": "I01", "vendor": "V1", "ref": "CP-101", "po": "P01", "issued": "2026-05-03", "qty": 100, "unit_cents": 1200, "entered_by": "Ari", "name": "Cypress Paper", "cents": 120000, "ordered": 100, "delivered": 100, "agreed": 1200, "approver": "Bea", "approved": "2026-05-04", "match_day": "2026-05-03", "due": "2026-06-02", "match_result": "Matched", "authorization": "Authorized", "state": "Paid"}, {"id": "I02", "vendor": "V2", "ref": "DP-22", "po": "P02", "issued": "2026-06-03", "qty": 50, "unit_cents": 5000, "entered_by": "Ari", "name": "Delta Packing", "cents": 250000, "ordered": 50, "delivered": 50, "agreed": 5000, "approver": "Bea", "approved": "2026-06-04", "match_day": "2026-06-03", "due": "2026-07-03", "match_result": "Matched", "authorization": "Over limit", "state": "Payment hold"}, {"id": "I03", "vendor": "V1", "ref": "CP-103", "po": "P03", "issued": "2026-06-06", "qty": 40, "unit_cents": 1500, "entered_by": "Ari", "name": "Cypress Paper", "cents": 60000, "ordered": 40, "delivered": 32, "agreed": 1500, "approver": "Bea", "approved": "2026-06-07", "match_day": "2026-06-06", "due": "2026-07-06", "match_result": "Receipt quantity", "authorization": "Authorized", "state": "Review"}, {"id": "I04", "vendor": "V2", "ref": "DP-24", "po": "P04", "issued": "2026-06-09", "qty": 100, "unit_cents": 3100, "entered_by": "Ari", "name": "Delta Packing", "cents": 310000, "ordered": 100, "delivered": 100, "agreed": 3000, "approver": "Chen", "approved": "2026-06-10", "match_day": "2026-06-09", "due": "2026-07-09", "match_result": "Price variance", "authorization": "Authorized", "state": "Review"}, {"id": "I05", "vendor": "V3", "ref": "OS-8", "po": "P05", "issued": "2026-06-11", "qty": 10, "unit_cents": 8000, "entered_by": "Ari", "name": "Oakline Supplies", "cents": 80000, "ordered": 10, "delivered": 10, "agreed": 8000, "approver": "Bea", "approved": "2026-06-12", "match_day": "2026-06-11", "due": "2026-07-11", "match_result": "Matched", "authorization": "Vendor blocked", "state": "Payment hold"}, {"id": "I06", "vendor": "V1", "ref": "CP-106", "po": "P06", "issued": "2026-06-12", "qty": 30, "unit_cents": 4000, "entered_by": "Ari", "name": "Cypress Paper", "cents": 120000, "ordered": 30, "delivered": 30, "agreed": 4000, "approver": "Ari", "approved": "2026-06-13", "match_day": "2026-06-12", "due": "2026-07-12", "match_result": "Matched", "authorization": "Self approval", "state": "Payment hold"}, {"id": "I07", "vendor": "V4", "ref": "CS-07", "po": "P07", "issued": "2026-04-11", "qty": 10, "unit_cents": 10000, "entered_by": "Ari", "name": "Canal Stationery", "cents": 100000, "ordered": 10, "delivered": 10, "agreed": 10000, "approver": "Bea", "approved": "2026-04-12", "match_day": "2026-04-11", "due": "2026-05-11", "match_result": "Matched", "authorization": "Authorized", "state": "Ready"}, {"id": "I08", "vendor": "V2", "ref": "DP-28", "po": "P08", "issued": "2026-06-19", "qty": 20, "unit_cents": 2500, "entered_by": "Ari", "name": "Delta Packing", "cents": 50000, "ordered": 20, "delivered": 0, "agreed": 2500, "approver": "Bea", "approved": "2026-06-20", "match_day": null, "due": "2026-07-19", "match_result": "Receipt quantity", "authorization": "Authorized", "state": "Review"}, {"id": "I09", "vendor": "V1", "ref": "cp 101", "po": "P01", "issued": "2026-06-20", "qty": 100, "unit_cents": 1200, "entered_by": "Ari", "name": "Cypress Paper", "cents": 120000, "ordered": 100, "delivered": 100, "agreed": 1200, "approver": "Bea", "approved": "2026-06-21", "match_day": "2026-06-20", "due": "2026-07-20", "match_result": "Duplicate reference", "authorization": "Authorized", "state": "Review"}, {"id": "I10", "vendor": "V1", "ref": "CP-110", "po": "P10", "issued": "2026-06-21", "qty": 12, "unit_cents": 1000, "entered_by": "Ari", "name": "Cypress Paper", "cents": 12000, "ordered": 12, "delivered": 12, "agreed": 1000, "approver": null, "approved": null, "match_day": "2026-06-21", "due": "2026-07-21", "match_result": "Matched", "authorization": "Missing valid approval", "state": "Payment hold"}, {"id": "I11", "vendor": "V4", "ref": "CP-101", "po": "P11", "issued": "2026-06-23", "qty": 30, "unit_cents": 3500, "entered_by": "Ari", "name": "Canal Stationery", "cents": 105000, "ordered": 30, "delivered": 30, "agreed": 3500, "approver": "Bea", "approved": "2026-06-24", "match_day": "2026-06-23", "due": "2026-07-23", "match_result": "Matched", "authorization": "Authorized", "state": "Ready"}, {"id": "I12", "vendor": "V2", "ref": "DP-32", "po": "P12", "issued": "2026-06-25", "qty": 80, "unit_cents": 4000, "entered_by": "Ari", "name": "Delta Packing", "cents": 320000, "ordered": 80, "delivered": 80, "agreed": 4000, "approver": "Chen", "approved": "2026-06-26", "match_day": "2026-06-25", "due": "2026-07-25", "match_result": "Matched", "authorization": "Authorized", "state": "Paid"}], "payments": [{"request": "T01", "id": "I01", "requested": "2026-06-02", "releaser": "Drew", "can_release": 1, "result": "Released", "cents": 120000}, {"request": "T02", "id": "I01", "requested": "2026-06-03", "releaser": "Drew", "can_release": 1, "result": "Already paid", "cents": 120000}, {"request": "T03", "id": "I02", "requested": "2026-06-05", "releaser": "Drew", "can_release": 1, "result": "Over limit", "cents": 250000}, {"request": "T04", "id": "I03", "requested": "2026-06-08", "releaser": "Drew", "can_release": 1, "result": "Receipt quantity", "cents": 60000}, {"request": "T05", "id": "I06", "requested": "2026-06-14", "releaser": "Drew", "can_release": 1, "result": "Self approval", "cents": 120000}, {"request": "T06", "id": "I12", "requested": "2026-06-26", "releaser": "Chen", "can_release": 0, "result": "Conflicting duties", "cents": 320000}, {"request": "T07", "id": "I12", "requested": "2026-06-27", "releaser": "Drew", "can_release": 1, "result": "Released", "cents": 320000}], "accruals": [{"po": "P03", "units": 32, "unit_cents": 1500, "cents": 48000}, {"po": "P04", "units": 100, "unit_cents": 3000, "cents": 300000}, {"po": "P09", "units": 25, "unit_cents": 6000, "cents": 150000}], "journal": [{"day": "2026-04-11", "source": "I07", "debit": "Supplies expense", "credit": "AP", "cents": 100000}, {"day": "2026-05-03", "source": "I01", "debit": "Supplies expense", "credit": "AP", "cents": 120000}, {"day": "2026-06-02", "source": "T01", "debit": "AP", "credit": "Cash", "cents": 120000}, {"day": "2026-06-03", "source": "I02", "debit": "Supplies expense", "credit": "AP", "cents": 250000}, {"day": "2026-06-11", "source": "I05", "debit": "Supplies expense", "credit": "AP", "cents": 80000}, {"day": "2026-06-12", "source": "I06", "debit": "Supplies expense", "credit": "AP", "cents": 120000}, {"day": "2026-06-21", "source": "I10", "debit": "Supplies expense", "credit": "AP", "cents": 12000}, {"day": "2026-06-23", "source": "I11", "debit": "Supplies expense", "credit": "AP", "cents": 105000}, {"day": "2026-06-25", "source": "I12", "debit": "Supplies expense", "credit": "AP", "cents": 320000}, {"day": "2026-06-27", "source": "T07", "debit": "AP", "credit": "Cash", "cents": 320000}, {"day": "2026-06-30", "source": "P03", "debit": "Supplies expense", "credit": "Accrued receipts", "cents": 48000}, {"day": "2026-06-30", "source": "P04", "debit": "Supplies expense", "credit": "Accrued receipts", "cents": 300000}, {"day": "2026-06-30", "source": "P09", "debit": "Supplies expense", "credit": "Accrued receipts", "cents": 150000}], "aging": [{"id": "I02", "vendor": "V2", "due": "2026-07-03", "days_late": 0, "bucket": "Current", "cents": 250000, "state": "Payment hold"}, {"id": "I05", "vendor": "V3", "due": "2026-07-11", "days_late": 0, "bucket": "Current", "cents": 80000, "state": "Payment hold"}, {"id": "I06", "vendor": "V1", "due": "2026-07-12", "days_late": 0, "bucket": "Current", "cents": 120000, "state": "Payment hold"}, {"id": "I07", "vendor": "V4", "due": "2026-05-11", "days_late": 50, "bucket": "31-60", "cents": 100000, "state": "Ready"}, {"id": "I10", "vendor": "V1", "due": "2026-07-21", "days_late": 0, "bucket": "Current", "cents": 12000, "state": "Payment hold"}, {"id": "I11", "vendor": "V4", "due": "2026-07-23", "days_late": 0, "bucket": "Current", "cents": 105000, "state": "Ready"}]};
+const money=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const sum=rows=>rows.reduce((n,r)=>n+r.cents,0);
+const get=id=>document.getElementById(id);
+const openAP=sum(data.aging), accrued=sum(data.accruals);
+const gl=sum(data.journal.filter(j=>j.credit==='AP'))-sum(data.journal.filter(j=>j.debit==='AP'));
+const paid=sum(data.payments.filter(p=>p.result==='Released'));
+get('cards').innerHTML=[['Open AP',openAP,gl===openAP?'Agrees to ledger':'Check ledger'],['Past due',sum(data.aging.filter(a=>a.days_late>0)),'Included in open AP'],['Accrued receipts',accrued,'Outside AP aging'],['Payments released',paid,'April through June']].map(([t,n,h])=>'<article>'+t+'<b>'+money(n)+'</b><span>'+h+'</span></article>').join('');
+const views={
+ invoices:['Invoices','id name po delivered qty match_result authorization state cents','ID|Vendor|PO|Received|Billed|Match|Approval|State|Amount','Review means no invoice posting. Payment hold means a posted liability awaiting clearance. Ready means eligible for payment.'],
+ payments:['Payment log','request id requested releaser result cents','Request|Invoice|Date|Releaser|Decision|Amount','Requests can repeat. Only released payments reduce AP. Compare T06 with T07.'],
+ aging:['Aging','id vendor due days_late bucket state cents','Invoice|Vendor|Due|Days late|Bucket|State|Amount','Aging uses the due date. Even a blocked invoice belongs here if the goods and price matched.'],
+ accruals:['Accruals','po units unit_cents cents','PO|Received|PO unit price|Accrual','Received units × agreed price. Investigate outstanding receipts before reversing the accrual next period.'],
+ journal:['Journal','day source debit credit cents','Date|Source|Debit|Credit|Amount','Each row is one balanced entry. Source IDs start with I for invoices, T for payments and P for accruals.']
+};
+function show(key,filter='All states'){
+ const [label,fields,head,note]=views[key];
+ const rows=data[key].filter(r=>filter==='All states'||r.state===filter);
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===label));
+ get('states').hidden=key!=='invoices';get('states').value=filter;
+ get('summary').textContent=rows.length+' records · '+money(sum(rows))+(key==='payments'?' requested':key==='journal'?' total debits and equal credits':key==='invoices'?' submitted':' total');
+ document.querySelector('thead').innerHTML='<tr>'+head.split('|').map(h=>'<th>'+h+'</th>').join('')+'</tr>';
+ const body=document.querySelector('tbody');body.replaceChildren();
+ for(const r of rows){
+   const tr=body.insertRow();
+   for(const f of fields.split(' ')){
+     const cell=tr.insertCell();
+     const value=r[f];
+     if(['state','result'].includes(f))cell.appendChild(document.createElement(['Paid','Released','Ready'].includes(value)?'strong':'em')).textContent=value;
+     else cell.textContent=f.endsWith('cents')?money(value):value;
+   }
+ }
+ get('note').textContent=note;
+}
+for(const [k,v] of Object.entries(views)){
+ const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>show(k);get('tabs').append(b);
+}
+const select=document.createElement('select');select.id='states';select.setAttribute('aria-label','Invoice state');
+for(const s of ['All states','Review','Payment hold','Ready','Paid'])select.add(new Option(s,s));
+select.onchange=()=>show('invoices',select.value);get('tabs').append(select);show('invoices');
+</script></html>

@@ -1,0 +1,13 @@
+id,vendor,ref,po,issued,qty,unit_cents,entered_by,name,cents,ordered,delivered,agreed,approver,approved,match_day,due,match_result,authorization,state
+I01,V1,CP-101,P01,2026-05-03,100,1200,Ari,Cypress Paper,120000,100,100,1200,Bea,2026-05-04,2026-05-03,2026-06-02,Matched,Authorized,Paid
+I02,V2,DP-22,P02,2026-06-03,50,5000,Ari,Delta Packing,250000,50,50,5000,Bea,2026-06-04,2026-06-03,2026-07-03,Matched,Over limit,Payment hold
+I03,V1,CP-103,P03,2026-06-06,40,1500,Ari,Cypress Paper,60000,40,32,1500,Bea,2026-06-07,2026-06-06,2026-07-06,Receipt quantity,Authorized,Review
+I04,V2,DP-24,P04,2026-06-09,100,3100,Ari,Delta Packing,310000,100,100,3000,Chen,2026-06-10,2026-06-09,2026-07-09,Price variance,Authorized,Review
+I05,V3,OS-8,P05,2026-06-11,10,8000,Ari,Oakline Supplies,80000,10,10,8000,Bea,2026-06-12,2026-06-11,2026-07-11,Matched,Vendor blocked,Payment hold
+I06,V1,CP-106,P06,2026-06-12,30,4000,Ari,Cypress Paper,120000,30,30,4000,Ari,2026-06-13,2026-06-12,2026-07-12,Matched,Self approval,Payment hold
+I07,V4,CS-07,P07,2026-04-11,10,10000,Ari,Canal Stationery,100000,10,10,10000,Bea,2026-04-12,2026-04-11,2026-05-11,Matched,Authorized,Ready
+I08,V2,DP-28,P08,2026-06-19,20,2500,Ari,Delta Packing,50000,20,0,2500,Bea,2026-06-20,,2026-07-19,Receipt quantity,Authorized,Review
+I09,V1,cp 101,P01,2026-06-20,100,1200,Ari,Cypress Paper,120000,100,100,1200,Bea,2026-06-21,2026-06-20,2026-07-20,Duplicate reference,Authorized,Review
+I10,V1,CP-110,P10,2026-06-21,12,1000,Ari,Cypress Paper,12000,12,12,1000,,,2026-06-21,2026-07-21,Matched,Missing valid approval,Payment hold
+I11,V4,CP-101,P11,2026-06-23,30,3500,Ari,Canal Stationery,105000,30,30,3500,Bea,2026-06-24,2026-06-23,2026-07-23,Matched,Authorized,Ready
+I12,V2,DP-32,P12,2026-06-25,80,4000,Ari,Delta Packing,320000,80,80,4000,Chen,2026-06-26,2026-06-25,2026-07-25,Matched,Authorized,Paid

@@ -1,0 +1,8 @@
+request,id,requested,releaser,can_release,result,cents
+T01,I01,2026-06-02,Drew,1,Released,120000
+T02,I01,2026-06-03,Drew,1,Already paid,120000
+T03,I02,2026-06-05,Drew,1,Over limit,250000
+T04,I03,2026-06-08,Drew,1,Receipt quantity,60000
+T05,I06,2026-06-14,Drew,1,Self approval,120000
+T06,I12,2026-06-26,Chen,0,Conflicting duties,320000
+T07,I12,2026-06-27,Drew,1,Released,320000

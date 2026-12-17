@@ -1,0 +1,14 @@
+day,source,debit,credit,cents
+2026-04-11,I07,Supplies expense,AP,100000
+2026-05-03,I01,Supplies expense,AP,120000
+2026-06-02,T01,AP,Cash,120000
+2026-06-03,I02,Supplies expense,AP,250000
+2026-06-11,I05,Supplies expense,AP,80000
+2026-06-12,I06,Supplies expense,AP,120000
+2026-06-21,I10,Supplies expense,AP,12000
+2026-06-23,I11,Supplies expense,AP,105000
+2026-06-25,I12,Supplies expense,AP,320000
+2026-06-27,T07,AP,Cash,320000
+2026-06-30,P03,Supplies expense,Accrued receipts,48000
+2026-06-30,P04,Supplies expense,Accrued receipts,300000
+2026-06-30,P09,Supplies expense,Accrued receipts,150000
